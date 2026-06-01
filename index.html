@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>七分鐘之差 - 互動流程原型</title>
+    <link rel="stylesheet" href="./styles.css?v=20260601-v10" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyeline">阿爾德威克轉運站</p>
+          <h1>七分鐘之差</h1>
+        </div>
+        <div class="time-strip" aria-live="polite">
+          <div>
+            <span>鐵路時間</span>
+            <strong id="true-time">未確認</strong>
+          </div>
+          <div>
+            <span>大廳紀念鐘</span>
+            <strong id="public-time">7:30</strong>
+          </div>
+          <div>
+            <span>狀態</span>
+            <strong id="case-state">自由調查</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="station-panel" aria-label="車站平面與人物">
+          <div class="panel-heading">
+            <h2>車站平面</h2>
+            <button id="reset-button" class="ghost-button" type="button">重置</button>
+          </div>
+          <div id="map-grid" class="map-grid"></div>
+          <div id="map-status" class="map-status" aria-live="polite"></div>
+        </section>
+
+        <section class="dialogue-panel" aria-label="交互面板">
+          <div class="panel-heading">
+            <h2 id="selected-name">選擇一名 NPC</h2>
+            <span id="selected-fate" class="fate-pill">命運 -</span>
+          </div>
+          <p id="selected-description" class="muted">
+            點選車站中的 NPC 或地點行動，查看可用交互。每次正式交互會消耗 NPC 的命運數字並推進劇情時間。
+          </p>
+          <div id="action-list" class="action-list"></div>
+          <div id="dialogue-script" class="dialogue-script" aria-live="polite"></div>
+          <div class="decision-box">
+            <h3>推理與行動</h3>
+            <div id="deduction-actions" class="action-list compact"></div>
+          </div>
+        </section>
+
+        <section class="notebook-panel" aria-label="線索筆記">
+          <div class="tabs" role="tablist" aria-label="筆記分類">
+            <button class="tab active" data-tab="log" type="button">日誌</button>
+            <button class="tab" data-tab="clues" type="button">線索</button>
+            <button class="tab" data-tab="knowledge" type="button">認知</button>
+          </div>
+          <div id="log-view" class="tab-view active"></div>
+          <div id="clues-view" class="tab-view"></div>
+          <div id="knowledge-view" class="tab-view"></div>
+        </section>
+      </main>
+
+      <footer class="ending-panel">
+        <div class="ending-heading">
+          <h2>結局判定</h2>
+          <p id="ending-summary">尚未進入結局。8:45 是最後進入點，8:47 未拆除則爆炸。</p>
+          <button id="restart-ending-button" class="ghost-button ending-restart" type="button" hidden>重新調查</button>
+        </div>
+        <div id="ending-tags" class="ending-tags"></div>
+        <div id="ending-replay" class="ending-replay" aria-live="polite"></div>
+        <div id="ending-breakdown" class="ending-breakdown" aria-live="polite"></div>
+      </footer>
+    </div>
+
+    <script src="./app.js?v=20260601-v10"></script>
+  </body>
+</html>
